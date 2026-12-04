@@ -96,7 +96,8 @@ Track trackFrom(const json& d, const AlbumRef* albumCtx = nullptr) {
     t.trackNumber = integer(d, "trackNumber");
     if (at(d, "playability").is_object()) {
         const json& p = at(at(d, "playability"), "playable");
-        t.playable = p.is_boolean() ? p.get<bool>() : true;
+        // Fork build only: Spotify's lock does not stop a song whose sound comes from YouTube (catalog::Track::spotifyBlocked).
+        t.spotifyBlocked = p.is_boolean() && !p.get<bool>();
     }
     t.explicitContent = str(at(d, "contentRating"), "label") == "EXPLICIT";
     if (at(d, "playcount").is_string()) {

@@ -1304,6 +1304,10 @@ void TrackTable::paintRow(Canvas& c, int i, const Rect& r, const Layout& cl) {
         if (artistHot) c.hline(x0, x0 + aw, std::round(ar.y + ar.h * 0.5f + m.artistH * 0.36f), artistCol);
         if (!t.playable && roomW - aw > 110)
             badge::draw(c, x0 + aw + 8, ar.cy(), badge::unavailableLabel(), badge::Tone::Neutral);
+        // Fork build only: locked on Spotify, playing from YouTube all the same (catalog::Track::spotifyBlocked).
+        static gfx::Text& spotifyLock = *new gfx::Text(toUpperTr(tr(L"Spotify'da kilitli")), type::monoBadge);
+        if (t.playable && t.spotifyBlocked && roomW - aw > 140)
+            badge::draw(c, x0 + aw + 8, ar.cy(), spotifyLock, badge::Tone::Neutral);
     }
     if (cl.albumW > 0) c.text(tx.album, {cl.album, r.y, cl.albumW, r.h}, col.fgSecondary.mulAlpha(alpha), gfx::VAlign::Center);
     if (cl.addedW > 0) c.text(tx.added, {cl.added, r.y, cl.addedW, r.h}, col.fgTertiary.mulAlpha(alpha), gfx::VAlign::Center);

@@ -43,6 +43,9 @@ struct Track {
     int durationMs = 0;
     bool explicitContent = false;
     bool playable = true;
+    // Fork build only (claude-pc/fork): Spotify marks the song unplayable (licence / region); it stays playable, its sound
+    // comes from YouTube anyway, and lists say "Bei Spotify gesperrt" instead of "Kullanılamıyor".
+    bool spotifyBlocked = false;
     int64_t addedAt = 0;            // unix seconds (library / local playlists), 0 = unknown
     int trackNumber = 0;
     int64_t listenCount = 0;        // ListenBrainz popularity (0 = unknown)
