@@ -47,7 +47,10 @@ namespace fs = std::filesystem;
 
 namespace {
 
-constexpr char kLatestUrl[] = "https://api.github.com/repos/shadesofdeath/ShadeTube/releases/latest";
+// Fork build (deDannyHH/ShadeTube, branch claude-pc/fork; never part of a pull request upstream): updates come from the
+// fork's own releases, so a self-built Max version is never replaced by an upstream release without it. While the fork
+// has no release, the check answers NoReleases (404) and nothing is installed.
+constexpr char kLatestUrl[] = "https://api.github.com/repos/deDannyHH/ShadeTube/releases/latest";
 
 std::string lower(std::string_view s) {
     std::string out(s);
